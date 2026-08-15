@@ -1,0 +1,161 @@
+{
+  "version": "1.0",
+  "mode": "READ_ONLY_SHADOW_BENCHMARK",
+  "startedAt": 1786596645520,
+  "finishedAt": 1786596657532,
+  "requestedDurationSeconds": 12,
+  "actualDurationSeconds": 12.012,
+  "sampleIntervalSeconds": 2,
+  "sampleCount": 5,
+  "definitions": {
+    "fills": "Simulated buy/sell outcome legs whose final observed fill percent is greater than zero.",
+    "legs": "Two executable legs are counted only when the final shadow sample reports fullyExecutable=true.",
+    "cycles": "A completed outcome is one SHADOW round-trip observation; successful cycles use status=SUCCESS.",
+    "netAfterFees": "Sum of final sample netProfit values, which are already after recorded buy and sell fees. This is simulated evidence, not booked account P&L."
+  },
+  "safety": {
+    "readOnlyRequestsOnly": true,
+    "liveExecutionAllowed": false,
+    "orderSubmissionAllowed": false,
+    "paperAndLiveResultsSeparated": true
+  },
+  "marketCoverage": {
+    "executableQuotes": {
+      "minimum": 430,
+      "maximum": 483,
+      "average": 457.4,
+      "final": 450
+    },
+    "pairableMarkets": {
+      "minimum": 129,
+      "maximum": 146,
+      "average": 136.6,
+      "final": 133
+    },
+    "evaluatedPairs": {
+      "minimum": 596,
+      "maximum": 654,
+      "average": 621.6,
+      "final": 604
+    },
+    "acceptedOpportunities": {
+      "minimum": 2,
+      "maximum": 2,
+      "average": 2,
+      "final": 2
+    }
+  },
+  "strategyDeltas": [
+    {
+      "strategyNumber": 1,
+      "strategyId": "cross-exchange-arbitrage",
+      "processedSnapshots": 12,
+      "signalsObserved": 24,
+      "currentSignals": 2,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 2,
+      "strategyId": "cross-exchange-market-making",
+      "processedSnapshots": 8,
+      "signalsObserved": 16,
+      "currentSignals": 2,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 3,
+      "strategyId": "triangular-arbitrage",
+      "processedSnapshots": 8,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 4,
+      "strategyId": "spot-perpetual-basis-arbitrage",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 5,
+      "strategyId": "funding-rate-arbitrage",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 6,
+      "strategyId": "perpetual-perpetual-arbitrage",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 7,
+      "strategyId": "dynamic-market-making",
+      "processedSnapshots": 8,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 8,
+      "strategyId": "statistical-arbitrage",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    }
+  ],
+  "shadowExecution": {
+    "fills": {
+      "buy": 0,
+      "sell": 0,
+      "total": 0
+    },
+    "legs": {
+      "fullyExecutable": 0
+    },
+    "cycles": {
+      "completed": 0,
+      "successful": 0,
+      "failed": 0,
+      "dataUnavailable": 0
+    },
+    "netAfterFees": {
+      "value": 0,
+      "evidenceCycles": 0,
+      "unit": "QUOTE_ASSET_MIXED",
+      "bookedAccountPnl": false
+    }
+  },
+  "centralPaperObservedSeparately": {
+    "plansCompiled": 4,
+    "queued": 0,
+    "workerCompleted": 0,
+    "openPositionLegs": 0,
+    "closedCycles": 0,
+    "bookedNetAfterFeesInr": 0
+  },
+  "finalBlockers": [
+    {
+      "code": "SPREAD_BELOW_MINIMUM",
+      "count": 455,
+      "percent": 91
+    },
+    {
+      "code": "PAIR_NOT_SYNCHRONIZED",
+      "count": 42,
+      "percent": 8.4
+    },
+    {
+      "code": "NET_PROFIT_BELOW_MINIMUM",
+      "count": 3,
+      "percent": 0.6
+    }
+  ]
+}

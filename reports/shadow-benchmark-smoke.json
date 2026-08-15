@@ -1,0 +1,181 @@
+{
+  "version": "1.0",
+  "mode": "READ_ONLY_SHADOW_BENCHMARK",
+  "startedAt": 1786596189961,
+  "finishedAt": 1786596192973,
+  "requestedDurationSeconds": 3,
+  "actualDurationSeconds": 3.012,
+  "sampleIntervalSeconds": 1,
+  "sampleCount": 2,
+  "definitions": {
+    "fills": "Simulated buy/sell outcome legs whose final observed fill percent is greater than zero.",
+    "legs": "Two executable legs are counted only when the final shadow sample reports fullyExecutable=true.",
+    "cycles": "A completed outcome is one SHADOW round-trip observation; successful cycles use status=SUCCESS.",
+    "netAfterFees": "Sum of final sample netProfit values, which are already after recorded buy and sell fees. This is simulated evidence, not booked account P&L."
+  },
+  "safety": {
+    "readOnlyRequestsOnly": true,
+    "liveExecutionAllowed": false,
+    "orderSubmissionAllowed": false,
+    "paperAndLiveResultsSeparated": true
+  },
+  "marketCoverage": {
+    "executableQuotes": {
+      "minimum": 327,
+      "maximum": 341,
+      "average": 334,
+      "final": 341
+    },
+    "pairableMarkets": {
+      "minimum": 79,
+      "maximum": 86,
+      "average": 82.5,
+      "final": 86
+    },
+    "evaluatedPairs": {
+      "minimum": 54,
+      "maximum": 62,
+      "average": 58,
+      "final": 62
+    },
+    "acceptedOpportunities": {
+      "minimum": 0,
+      "maximum": 0,
+      "average": 0,
+      "final": 0
+    }
+  },
+  "strategyDeltas": [
+    {
+      "strategyNumber": 1,
+      "strategyId": "cross-exchange-arbitrage",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 2,
+      "strategyId": "cross-exchange-market-making",
+      "processedSnapshots": 0,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 3,
+      "strategyId": "triangular-arbitrage",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 4,
+      "strategyId": "spot-perpetual-basis-arbitrage",
+      "processedSnapshots": 1,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 5,
+      "strategyId": "funding-rate-arbitrage",
+      "processedSnapshots": 1,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 6,
+      "strategyId": "perpetual-perpetual-arbitrage",
+      "processedSnapshots": 1,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 7,
+      "strategyId": "dynamic-market-making",
+      "processedSnapshots": 2,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    },
+    {
+      "strategyNumber": 8,
+      "strategyId": "statistical-arbitrage",
+      "processedSnapshots": 1,
+      "signalsObserved": 0,
+      "currentSignals": 0,
+      "lastError": null
+    }
+  ],
+  "shadowExecution": {
+    "fills": {
+      "buy": 0,
+      "sell": 0,
+      "total": 0
+    },
+    "legs": {
+      "fullyExecutable": 0
+    },
+    "cycles": {
+      "completed": 0,
+      "successful": 0,
+      "failed": 0,
+      "dataUnavailable": 0
+    },
+    "netAfterFees": {
+      "value": 0,
+      "evidenceCycles": 0,
+      "unit": "QUOTE_ASSET_MIXED",
+      "bookedAccountPnl": false
+    }
+  },
+  "centralPaperObservedSeparately": {
+    "plansCompiled": 0,
+    "queued": 0,
+    "workerCompleted": 0,
+    "openPositionLegs": 0,
+    "closedCycles": 0,
+    "bookedNetAfterFeesInr": 0
+  },
+  "finalBlockers": [
+    {
+      "code": "SPREAD_BELOW_MINIMUM",
+      "count": 370,
+      "percent": 74
+    },
+    {
+      "code": "PAIR_NOT_SYNCHRONIZED",
+      "count": 60,
+      "percent": 12
+    },
+    {
+      "code": "STALE_BUY_QUOTE",
+      "count": 31,
+      "percent": 6.2
+    },
+    {
+      "code": "STALE_SELL_QUOTE",
+      "count": 31,
+      "percent": 6.2
+    },
+    {
+      "code": "STALE_BOTH_QUOTES",
+      "count": 4,
+      "percent": 0.8
+    },
+    {
+      "code": "NET_PROFIT_BELOW_MINIMUM",
+      "count": 2,
+      "percent": 0.4
+    },
+    {
+      "code": "INSUFFICIENT_LIQUIDITY",
+      "count": 2,
+      "percent": 0.4
+    }
+  ]
+}
